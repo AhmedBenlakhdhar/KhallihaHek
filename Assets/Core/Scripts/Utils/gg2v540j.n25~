@@ -1,0 +1,31 @@
+using System.Text.RegularExpressions;
+
+/// <summary>
+/// A utility class for string manipulations.
+/// </summary>
+public static class StringUtils
+{
+    /// <summary>
+    /// Replaces text between &lt;t&gt; and &lt;/t&gt; tags with the same text between &lt;00ffffff#&gt; and &lt;ffffffff#&gt; tags.
+    /// </summary>
+    /// <param name="inputText">The input string to process.</param>
+    /// <returns>The modified string with the tags replaced.</returns>
+    public static string ReplaceCustomTags(string inputText)
+    {
+        if (string.IsNullOrEmpty(inputText))
+        {
+            return inputText;
+        }
+
+        // The regular expression pattern to find text between <t> and </t>.
+        // - <t> and </t> are the literal opening and closing tags.
+        // - (.*?) is a non-greedy capturing group that matches any character between the tags.
+        const string pattern = @"<t>(.*?)</t>";
+
+        // The replacement pattern.
+        // - $1 is a backreference to the text captured by the first group in the pattern.
+        const string replacement = "<00ffffff#>$1<ffffffff#>";
+
+        return Regex.Replace(inputText, pattern, replacement);
+    }
+}
